@@ -56,12 +56,24 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:200px minmax(250px,3
 .row small{display:block;color:var(--m)}
 .act{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .hint{padding:16px;color:var(--m)}
+#pick,.back{display:none}
 @media(max-width:800px){
-header input{width:100%;order:2}
-main{grid-template-columns:1fr;grid-template-rows:auto 40% 1fr}
-#side{flex-direction:row;padding:8px;align-items:center;overflow-x:auto}
-#custom{display:flex;align-items:center}
-#det{padding:10px}
+header{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px}
+header h1{grid-column:1/-1;font-size:19px}
+header input{grid-column:1/-1;grid-row:2;width:100%}
+header .b,header button{padding:8px 4px;font-size:13px;text-align:center}
+main{display:flex;flex-direction:column}
+#side{flex:none;overflow:visible;padding:8px 12px}
+#filters,#filters button{display:none!important}
+#pick{display:block;width:100%;font:600 15px Inter,sans-serif;padding:10px 14px;border:0;border-radius:10px;background:#fff;color:var(--b)}
+#custom{grid-template-columns:1fr 1fr;padding:4px 0 0}
+#custom input{display:block;padding:8px}
+#list{flex:1;border:0}
+#list button{padding:12px 16px}
+#det{display:none;position:fixed;inset:0;z-index:5;background:var(--s);padding:12px}
+#app.view #det{display:block}
+.card{padding:16px}
+.back{display:block;width:100%;margin-bottom:12px}
 }
 </style>
 </head>
@@ -93,6 +105,7 @@ main{grid-template-columns:1fr;grid-template-rows:auto 40% 1fr}
   <main>
     <nav id="side" aria-label="Filter by date">
       <div id="filters" style="display:contents"></div>
+      <select id="pick" aria-label="Filter by date"></select>
       <div id="custom" hidden>
         <label>From <input type="date" id="from"></label>
         <label>To <input type="date" id="to"></label>
@@ -155,16 +168,20 @@ function drawFilters() {
     const b = el("button", id === range ? "on" : "", label);
     b.type = "button";
     if (id !== "custom") b.append(el("span", "", all.filter(a => inRange(a.d, id)).length));
-    b.onclick = () => { range = id; $("custom").hidden = id !== "custom"; draw(); };
+    b.onclick = () => setRange(id);
     return b;
   }));
 }
 
+function setRange(id) { range = id; $("custom").hidden = id !== "custom"; draw(); }
+
 function draw() {
   drawFilters();
+  $("pick").replaceChildren(...FILTERS.map(([id, label]) => new Option(id === "custom" ? label : `${label} (${all.filter(a => inRange(a.d, id)).length})`, id, false, id === range)));
   const f = $("q").value.toLowerCase();
   const rows = all.filter(a => inRange(a.d, range) && a.r.some(([, v]) => String(v).toLowerCase().includes(f)));
   if (open && !rows.includes(open)) open = null;
+  $("app").classList.toggle("view", !!open);
   if (!open) $("det").replaceChildren(el("p", "hint", "Select an applicant to see details."));
   $("list").replaceChildren(...rows.map(a => {
     const b = el("button", a === open ? "on" : "", a.name);
@@ -181,6 +198,8 @@ function show(a) {
   const phone = String(get(a.r, /whatsapp|phone/i)), mail = get(a.r, /email/i);
   if (/^\s*\+/.test(phone)) act.append(link("WhatsApp", "https://wa.me/" + phone.replace(/\D/g, "")));
   if (mail) act.append(link("Email", "mailto:" + encodeURIComponent(mail).replace("%40", "@")));
+  const back = el("button", "back", "← Back to list");
+  back.onclick = () => { open = null; draw(); };
   card.append(el("h3", "", a.name), act);
   a.r.forEach(([n, v]) => {
     if (!v) return;
@@ -189,9 +208,11 @@ function show(a) {
     String(v).split(/,\s*(?=https:)/).forEach(z => row.append(/^https:\/\/drive\.google\.com\//.test(z) ? link("Open file", z) : z, " "));
     card.append(row);
   });
-  $("det").replaceChildren(card);
+  $("det").replaceChildren(back, card);
+  $("det").scrollTop = 0;
 }
 
+$("pick").onchange = e => setRange(e.target.value);
 $("eye").onclick = () => {
   const show = $("key").type === "password";
   $("key").type = show ? "text" : "password";
