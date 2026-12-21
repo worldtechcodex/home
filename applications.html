@@ -5,97 +5,174 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Job Applications | World Tech Codex</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--b:#192b81;--l:#dde1ee;--m:#6b6b6b;--s:#f3f5fb}
+:root{--b:#192b81;--v:#6366f1;--c:#22b8d6;--l:#dde1ee;--m:#667085;--s:#f3f5fb}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{font:15px/1.6 Inter,system-ui,sans-serif;color:#333;background:var(--s)}
-h1,h2,h3,button{font-family:Sora,system-ui,sans-serif}
-h1,h2,h3{color:var(--b)}
-input,button{font:inherit;border-radius:8px;padding:10px 14px}
+body{font:15px/1.6 Inter,system-ui,sans-serif;color:#2b2f3a;background:var(--s)}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;color:var(--b)}
+input,button{font:inherit;border-radius:10px;padding:10px 14px}
 input{width:100%;border:1px solid var(--l)}
-button,a.b{border:1px solid var(--b);background:var(--b);color:#fff;cursor:pointer;font-weight:600}
-a.b{display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none}
-button.o{background:#fff;color:var(--b)}
-#gate{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:var(--b)}
-#gate form{background:#fff;border-radius:16px;padding:28px;width:100%;max-width:380px;display:grid;gap:12px}
-#err{color:#c0262d;min-height:1.6em}
+button,a.b{border:1px solid var(--b);background:var(--b);color:#fff;cursor:pointer;font-weight:600;text-decoration:none}
+a.b{display:inline-block;padding:10px 14px;border-radius:10px}
+.o,a.o{background:#fff;color:var(--b)}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+
+#gate{position:fixed;inset:0;display:grid;place-items:center;padding:20px;overflow:auto;
+background:radial-gradient(circle at 8% 8%,#5551c4 0,transparent 32%),radial-gradient(circle at 72% 62%,#6a5fd6 0,transparent 20%),radial-gradient(circle at 100% 100%,#08a9d6 0,transparent 40%),linear-gradient(120deg,#332a7c,#24569f 50%,#1788cc)}
+#gate::before{content:"";position:fixed;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:60px 60px}
+#gate form{position:relative;width:100%;max-width:410px;padding:34px 32px;display:grid;gap:14px;text-align:center;color:#fff;background:#ffffff24;border:1px solid #ffffff55;border-radius:22px;backdrop-filter:blur(14px);box-shadow:0 24px 60px #0b0f3d55}
+.logo{width:76px;height:76px;margin:auto;border-radius:50%;display:grid;place-items:center;font:700 26px Sora,monospace;background:linear-gradient(135deg,var(--v),var(--c));outline:2px solid #ffffff66;outline-offset:5px}
+#gate h2{color:#fff;font-size:23px;margin-top:6px}
+#gate label{text-align:left;font-size:13px;font-weight:600}
+.pw{position:relative;margin-top:-10px}
+.pw input{padding:12px 72px 12px 14px;background:#ffffff22;border-color:#ffffff66;color:#fff}
+.pw input::placeholder{color:#e3e7ff}
+#eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:4px 10px;border:0;background:transparent;font-size:13px}
+#go{border:0;padding:12px;background:linear-gradient(90deg,var(--v),#2499dc,var(--c))}
+#go:disabled{opacity:.7}
+#err{min-height:1.6em;color:#ffd5d8;font-size:14px}
+#gate a{color:#fff;font-size:14px}
+
 #app{height:100vh;height:100dvh;display:flex;flex-direction:column}
-header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid var(--l)}
-header h1{font-size:19px;margin-right:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 18px;background:#fff;border-bottom:1px solid var(--l)}
+header h1{font-size:20px;margin-right:auto}
 header input{width:260px}
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(240px,380px) 1fr}
-#list,#det{overflow:auto;min-height:0}
+main{flex:1;min-height:0;display:grid;grid-template-columns:200px minmax(250px,340px) 1fr}
+#side,#list,#det{overflow:auto;min-height:0}
+#side{background:var(--b);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+#side button{display:flex;justify-content:space-between;gap:10px;flex:none;border:0;background:transparent;color:#dbe0ff;font-weight:500;text-align:left;white-space:nowrap}
+#side button:hover{background:#ffffff18}
+#side button.on{background:#fff;color:var(--b);font-weight:600}
+#custom{display:grid;gap:8px;flex:none;color:#fff;font-size:13px;padding:8px 4px}
 #list{background:#fff;border-right:1px solid var(--l)}
-#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--l);border-radius:0;background:#fff;color:#333;font-family:Inter,sans-serif}
-#list button.on{background:#e0e7ff}
+#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--l);border-radius:0;background:#fff;color:#2b2f3a}
+#list button.on{background:#e6e9ff;box-shadow:inset 4px 0 var(--v)}
 #list span{display:block;color:var(--m);font-weight:400;font-size:13px}
 #det{padding:20px}
-.card{background:#fff;border:1px solid var(--l);border-radius:14px;padding:22px;max-width:720px;overflow-wrap:anywhere}
-.row{padding:10px 0;border-top:1px solid var(--l)}
+.card{background:#fff;border:1px solid var(--l);border-radius:16px;padding:24px;max-width:760px;overflow-wrap:anywhere}
+.row{padding:11px 0;border-top:1px solid var(--l)}
 .row small{display:block;color:var(--m)}
 .act{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .hint{padding:16px;color:var(--m)}
-@media(max-width:800px){main{grid-template-columns:1fr;grid-template-rows:45% 55%}header input{width:100%}#det{padding:10px}}
+@media(max-width:800px){
+header input{width:100%;order:2}
+main{grid-template-columns:1fr;grid-template-rows:auto 40% 1fr}
+#side{flex-direction:row;padding:8px;align-items:center;overflow-x:auto}
+#custom{display:flex;align-items:center}
+#det{padding:10px}
+}
 </style>
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
   <form id="f">
-    <h2 id="gt">Job Applications</h2>
-    <p>Enter the password to see applications.</p>
-    <input id="url" type="url" placeholder="Apps Script URL (ends with /exec)" hidden>
-    <input id="key" type="password" placeholder="Password" autocomplete="current-password" required>
+    <div class="logo" aria-hidden="true">&lt;/&gt;</div>
+    <h2 id="gt">World Tech Codex</h2>
+    <p>Job Applications</p>
+    <label for="key">Password</label>
+    <div class="pw">
+      <input id="key" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+      <button type="button" id="eye" aria-pressed="false">Show</button>
+    </div>
+    <button id="go">Log in</button>
     <p id="err" aria-live="polite"></p>
-    <button id="go">Open page</button>
-    <a href="./">Back to website</a>
+    <a href="./">← Back to website</a>
   </form>
 </div>
+
 <div id="app" hidden>
   <header>
     <h1>Job Applications</h1>
-    <input id="q" placeholder="Search name, email, country">
+    <input id="q" placeholder="Search name, email, country" aria-label="Search">
+    <a class="b o" href="./">Back to website</a>
     <button class="o" id="ref">Refresh</button>
     <button id="lock">Lock</button>
   </header>
-  <main><div id="list"></div><div id="det"></div></main>
+  <main>
+    <nav id="side" aria-label="Filter by date">
+      <div id="filters" style="display:contents"></div>
+      <div id="custom" hidden>
+        <label>From <input type="date" id="from"></label>
+        <label>To <input type="date" id="to"></label>
+      </div>
+    </nav>
+    <div id="list"></div>
+    <div id="det"></div>
+  </main>
 </div>
+
 <script>
-/* Apni Apps Script /exec URL yahan paste karein. Password yahan KABHI na likhein. */
+/* Apni Apps Script /exec URL yahan rakhein. Password yahan KABHI na likhein. */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwFpAIfmEjBFj1zQA9tzETEOqdBrAFWAL5Yw6k4x9j1kmNNb8NMY1z8KIF-pJvXrmYXYw/exec";
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const get = (r, re) => (r.find(([n, v]) => re.test(n) && v) || [])[1] || "";
 const parseDate = s => { const m = String(s).match(/(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+)/); return m ? new Date(m[3], m[1] - 1, m[2], m[4], m[5]) : new Date(s); };
-let key = "", api = "", all = [], open = null;
+let key = "", all = [], open = null, range = "all";
 
-// CMS wali saved URL (isi browser mein) ya is page par pehle di hui URL
-function savedUrl() {
-  if (SCRIPT_URL) return SCRIPT_URL;
-  try { return JSON.parse(localStorage.wtcjobs || "{}").url || localStorage.wtcappurl || ""; } catch { return ""; }
+const FILTERS = [["all","All"],["today","Today"],["yesterday","Yesterday"],["week","This week"],["month","This month"],["m3","Last 3 months"],["m6","Last 6 months"],["year","This year"],["custom","Custom"]];
+
+// n months pehle ki date (month end ka khayal rakhte hue)
+function monthsAgo(n) {
+  const t = new Date(), y = t.getFullYear(), m = t.getMonth() - n;
+  return new Date(y, m, Math.min(t.getDate(), new Date(y, m + 1, 0).getDate()));
 }
-$("url").hidden = !!savedUrl();
 
-async function load(url) {
+function inRange(d, r) {
+  if (r === "all") return true;
+  if (isNaN(d)) return false;
+  const n = new Date(), y = n.getFullYear(), m = n.getMonth(), day = n.getDate();
+  const today = new Date(y, m, day), tomorrow = new Date(y, m, day + 1);
+  if (r === "custom") {
+    const f = $("from").value, t = $("to").value;
+    return (!f || d >= new Date(f + "T00:00")) && (!t || d <= new Date(t + "T23:59:59"));
+  }
+  if (r === "yesterday") return d >= new Date(y, m, day - 1) && d < today;
+  const start = {
+    today,
+    week: new Date(y, m, day - (n.getDay() + 6) % 7), // Monday se
+    month: new Date(y, m, 1),
+    m3: monthsAgo(3),
+    m6: monthsAgo(6),
+    year: new Date(y, 0, 1)
+  }[r];
+  return d >= start && d < tomorrow;
+}
+
+async function load() {
   let j;
-  try { j = await (await fetch(url, { method: "POST", body: JSON.stringify({ key }) })).json(); }
-  catch { throw Error("Could not connect. Check your internet and the script URL."); }
+  try { j = await (await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ key }) })).json(); }
+  catch { throw Error("Could not connect. Check your internet and try again."); }
   if (!j.ok) throw Error("Wrong password.");
   all = j.rows.map(r => ({ r, name: get(r, /name/i) || "Applicant", d: parseDate(get(r, /timestamp/i)) })).sort((a, b) => b.d - a.d);
 }
 
+function drawFilters() {
+  $("filters").replaceChildren(...FILTERS.map(([id, label]) => {
+    const b = el("button", id === range ? "on" : "", label);
+    b.type = "button";
+    if (id !== "custom") b.append(el("span", "", all.filter(a => inRange(a.d, id)).length));
+    b.onclick = () => { range = id; $("custom").hidden = id !== "custom"; draw(); };
+    return b;
+  }));
+}
+
 function draw() {
+  drawFilters();
   const f = $("q").value.toLowerCase();
-  const rows = all.filter(a => a.r.some(([, v]) => String(v).toLowerCase().includes(f)));
+  const rows = all.filter(a => inRange(a.d, range) && a.r.some(([, v]) => String(v).toLowerCase().includes(f)));
+  if (open && !rows.includes(open)) open = null;
+  if (!open) $("det").replaceChildren(el("p", "hint", "Select an applicant to see details."));
   $("list").replaceChildren(...rows.map(a => {
     const b = el("button", a === open ? "on" : "", a.name);
     b.append(el("span", "", [isNaN(a.d) ? "" : a.d.toLocaleDateString("en-GB"), get(a.r, /country/i)].filter(Boolean).join(", ")));
     b.onclick = () => { open = a; show(a); draw(); };
     return b;
   }));
-  if (!rows.length) $("list").append(el("p", "hint", "No applications found."));
+  if (!rows.length) $("list").append(el("p", "hint", "No applications found. Try another date filter or search."));
 }
 
 function show(a) {
@@ -115,27 +192,28 @@ function show(a) {
   $("det").replaceChildren(card);
 }
 
+$("eye").onclick = () => {
+  const show = $("key").type === "password";
+  $("key").type = show ? "text" : "password";
+  $("eye").textContent = show ? "Hide" : "Show";
+  $("eye").setAttribute("aria-pressed", show);
+};
+
 $("f").onsubmit = async e => {
   e.preventDefault();
-  const url = $("url").hidden ? savedUrl() : $("url").value.trim();
-  if (!url) { $("err").textContent = "Enter the Apps Script URL."; return; }
   key = $("key").value.trim();
   $("err").textContent = ""; $("go").disabled = true; $("go").textContent = "Checking...";
   try {
-    await load(url); api = url;
-    try { if (!SCRIPT_URL) localStorage.wtcappurl = url; } catch {}
+    await load();
     $("gate").hidden = true; $("app").hidden = false; $("key").value = "";
-    draw(); $("det").replaceChildren(el("p", "hint", "Select an applicant to see details."));
-  } catch (x) {
-    $("err").textContent = x.message;
-    if (x.message.startsWith("Could not")) $("url").hidden = !!SCRIPT_URL;
-  }
-  $("go").disabled = false; $("go").textContent = "Open page";
+    draw();
+  } catch (x) { $("err").textContent = x.message; }
+  $("go").disabled = false; $("go").textContent = "Log in";
 };
-$("q").oninput = draw;
+$("q").oninput = $("from").onchange = $("to").onchange = draw;
 $("ref").onclick = async () => {
   $("ref").textContent = "Loading...";
-  try { await load(api); open = null; draw(); $("det").replaceChildren(); $("ref").textContent = "Refresh"; }
+  try { await load(); open = null; draw(); $("ref").textContent = "Refresh"; }
   catch { $("ref").textContent = "Failed, try again"; }
 };
 $("lock").onclick = () => location.reload();
